@@ -15,8 +15,8 @@ public class main {
      */
     public static void main(String[] args) {
         // TODO code applicapublic class Main {
-System.out.println("A :norman");
-System.out.println("B :maghakian");
+System.out.println("A :melvyn norman");
+System.out.println("B :Mathieu Maghakian");
 System.out.println("C :benezis");
 }
     
