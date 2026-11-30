@@ -15,7 +15,7 @@ public class Testgit_norman_maghakian_benezis {
      */
     public static void main(String[] args) {
         // TODO code applicapublic class Main {
-System.out.println("A :norman");
+System.out.println("A :melvyn norman");
 System.out.println("B :maghakian");
 System.out.println("C :benezis");
 }
