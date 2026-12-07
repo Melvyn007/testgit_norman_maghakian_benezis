@@ -8,11 +8,9 @@ package labyrinthe.modele;
  *
  * @author melvyn
  */
-package labyrinthe.modele;
-
 import java.util.ArrayList;
 
-public class Joueur {
+public class joueur {
     // Les informations personnelles et de position du pion
     private String nom;
     private String couleur;
