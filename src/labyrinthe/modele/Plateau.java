@@ -14,7 +14,7 @@ public class Plateau {
     private Tuile[][] cases;
     private Tuile libre;
 
-    // Constructeur de test : conserve les références reçues
+    // 
     public Plateau(Tuile[][] cases, Tuile libre) {
         this.cases = cases;
         this.libre = libre;
@@ -42,7 +42,7 @@ public class Plateau {
         return libre;
     }
         public Plateau(Random hasard) {
-        cases = Catalogue.creerFixes();                  // 16 fixes, le reste est null
+        cases = Catalogue.creerFixes();                  
         ArrayList<Tuile> mobiles = Catalogue.creerMobiles();
         Collections.shuffle(mobiles, hasard);
         for (Tuile t : mobiles) {
@@ -54,13 +54,13 @@ public class Plateau {
         int suivant = 0;
         for (int l = 0; l < 7; l++) {
             for (int c = 0; c < 7; c++) {
-                if (cases[l][c] == null) {               // seulement les emplacements libres
+                if (cases[l][c] == null) {               
                     cases[l][c] = mobiles.get(suivant);
                     suivant++;
                 }
             }
         }
-        libre = mobiles.get(suivant);                    // la 34e tuile reste hors plateau
+        libre = mobiles.get(suivant);                    
     }
     
 }
