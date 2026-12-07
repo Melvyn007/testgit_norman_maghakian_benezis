@@ -93,5 +93,27 @@ public class joueur {
         }
         return false;
     }
+        // Transporte le joueur si sa ligne ou sa colonne est poussée
+    public void subirDecalage(String cote, int rang) {
+        // On vérifie que le côté et le rang sont valides
+        if (cote == null || (rang != 1 && rang != 3 && rang != 5)) {
+            return;
+        }
+        
+        if (cote.equals("N") && colonne == rang) {
+            // Poussée depuis le Nord : descend d'une case
+            ligne = (ligne + 1) % 7;
+        } else if (cote.equals("S") && colonne == rang) {
+            // Poussée depuis le Sud : monte d'une case (+6 équivaut à -1 modulo 7)
+            ligne = (ligne + 6) % 7;
+        } else if (cote.equals("O") && ligne == rang) {
+            // Poussée depuis l'Ouest : va à droite d'une case
+            colonne = (colonne + 1) % 7;
+        } else if (cote.equals("E") && ligne == rang) {
+            // Poussée depuis l'Est : va à gauche d'une case
+            colonne = (colonne + 6) % 7;
+        }
+    }
+
 }
 
