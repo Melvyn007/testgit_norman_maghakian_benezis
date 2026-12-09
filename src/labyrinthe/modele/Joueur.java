@@ -40,4 +40,43 @@ public class Joueur {
     public int getColonne()         { return colonne; }
     public int getLigneDepart()     { return ligneDepart; }
     public int getColonneDepart()   { return colonneDepart; }
-}
+
+    public int getNombreRestant() {
+        return objectifs.size() - rangObjectif;
+    }
+
+    public boolean aTermineObjectifs() {
+        return rangObjectif >= objectifs.size();
+    }
+
+    public String getObjectifCourant() {
+        if (aTermineObjectifs()) {
+            return "";
+        }
+        return objectifs.get(rangObjectif);
+    }
+
+    public boolean estAuDepart() {
+        return ligne == ligneDepart && colonne == colonneDepart;
+    }
+
+    public boolean placer(int ligne, int colonne) {
+        if (ligne < 0 || ligne > 6 || colonne < 0 || colonne > 6) {
+            return false;                  // le pion ne bouge pas
+        }
+        this.ligne = ligne;
+        this.colonne = colonne;
+        return true;
+    }
+
+    public boolean verifierObjectif(Tuile tuile) {
+        if (tuile == null || aTermineObjectifs()) {
+            return false;
+        }
+        if (!objectifs.get(rangObjectif).equals(tuile.getObjectif())) {
+            return false;                  // equals, jamais == pour des String
+        }
+        rangObjectif++;
+        return true;
+    }}
+
