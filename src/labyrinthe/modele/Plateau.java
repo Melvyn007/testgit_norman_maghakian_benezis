@@ -62,42 +62,7 @@ public class Plateau {
         }
         libre = mobiles.get(suivant);                    
     }
-        // Vérifie si deux cases voisines ont des portes ouvertes face à face  // Explore toutes les cases accessibles depuis (ligne, colonne)
-    public boolean[][] casesAccessibles(int ligne, int colonne) {
-        boolean[][] visite = new boolean[7][7]; // Tout est à false au départ
-        if (!estDansPlateau(ligne, colonne)) {
-            return visite;
-        }
-        
-        // Liste des cases à explorer (chaque élément est un tableau {ligne, colonne})
-        ArrayList<int[]> file = new ArrayList<>();
-        
-        visite[ligne][colonne] = true; // La case de départ est toujours accessible
-        file.add(new int[]{ligne, colonne});
-
-        // Les 4 déplacements possibles : Haut, Bas, Gauche, Droite
-        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
-
-        while (!file.isEmpty()) {
-            // On prend la première case en attente
-            int[] courante = file.remove(0);
-            int l = courante[0];
-            int c = courante[1];
-
-            // On regarde ses 4 voisins
-            for (int[] dir : directions) {
-                int vl = l + dir[0];
-                int vc = c + dir[1];
-                
-                // Si le voisin est dans le plateau, pas encore visité, et relié par un couloir :
-                if (estDansPlateau(vl, vc) && !visite[vl][vc] && sontReliees(l, c, vl, vc)) {
-                    visite[vl][vc] = true;
-                    file.add(new int[]{vl, vc});
-                }
-            }
-        }
-        return visite;
-    }
+        // Vérifie si deux cases voisines ontdes portes ouvertes face à face  // Explore toutes les cases accessibles depuis (ligne, colonne)
     public boolean sontReliees(int l1, int c1, int l2, int c2) {
         if (!estDansPlateau(l1, c1) || !estDansPlateau(l2, c2)) {
             return false;
@@ -123,6 +88,30 @@ public class Plateau {
         }
         return cases[l1][c1].estOuverte(porteDepart)
                 && cases[l2][c2].estOuverte(porteArrivee);
+    }
+    public boolean[][] casesAccessibles(int ligne, int colonne) {
+        boolean[][] visite = new boolean[7][7];
+        if (!estDansPlateau(ligne, colonne)) {
+            return visite;
+        }
+        ArrayList<int[]> file = new ArrayList<>();
+        visite[ligne][colonne] = true;      // l'origine est accessible (Rester)
+        file.add(new int[]{ligne, colonne});
+        int[] dl = {-1, 0, 1, 0};
+        int[] dc = {0, 1, 0, -1};
+        while (!file.isEmpty()) {
+            int[] courant = file.remove(0);
+            for (int d = 0; d < 4; d++) {
+                int l = courant[0] + dl[d];
+                int c = courant[1] + dc[d];
+                if (estDansPlateau(l, c) && !visite[l][c]
+                        && sontReliees(courant[0], courant[1], l, c)) {
+                    visite[l][c] = true;
+                    file.add(new int[]{l, c});
+                }
+            }
+        }
+        return visite;
     }
 
 }
