@@ -37,5 +37,32 @@ public class Tuile {
     public boolean estFixe()       { return fixe; }
     public String getImage()       { return image; }
     public int getRotation()       { return rotation; }
+    
+        public boolean tournerHoraire() {
+        if (fixe) {
+            return false;               // une tuile fixe ne tourne jamais
+        }
+        rotation = (rotation + 1) % 4;
+        return true;
+    }
+
+    public boolean estOuverte(int direction) {
+        if (direction < 0 || direction > 3) {
+            return false;
+        }
+        int directionReference = (direction - rotation + 4) % 4;
+        char lettre = "NESO".charAt(directionReference);
+        return ouverturesBase.indexOf(lettre) >= 0;
+    }
+
+    public String getOuvertures() {
+        String resultat = "";
+        for (int d = 0; d < 4; d++) {
+            if (estOuverte(d)) {
+                resultat += "NESO".charAt(d);   // ordre N, E, S, O
+            }
+        }
+        return resultat;
+    }
 }
 
