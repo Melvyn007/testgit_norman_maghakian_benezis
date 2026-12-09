@@ -78,5 +78,21 @@ public class Joueur {
         }
         rangObjectif++;
         return true;
-    }}
+    }
+    public void subirDecalage(String cote, int rang) {
+        if (cote == null || (rang != 1 && rang != 3 && rang != 5)) {
+            return;                        // côté ou rang invalide : rien
+        }
+        if (cote.equals("N") && colonne == rang) {
+            ligne = (ligne + 1) % 7;
+        } else if (cote.equals("S") && colonne == rang) {
+            ligne = (ligne + 6) % 7;
+        } else if (cote.equals("O") && ligne == rang) {
+            colonne = (colonne + 1) % 7;
+        } else if (cote.equals("E") && ligne == rang) {
+            colonne = (colonne + 6) % 7;
+        }
+    }
+
+}
 
