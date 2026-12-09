@@ -1,12 +1,66 @@
 package labyrinthe.modele;
 
+import java.util.ArrayList;
+
 public class Verification {
 
     public static void main(String[] args) {
-        Tuile t = new Tuile("test", "L", "ES", "", false, "/labyrinthe/ressources/mobiles/x.png");
-        for (int i = 0; i < 4; i++) {
-            t.tournerHoraire();
-            System.out.println(t.getRotation());
+        verifierCatalogue();
+        verifierTableRotation();
+        verifierQuatreRotations();
+        verifierTuileFixe();
+    }
+
+    private static void verifierCatalogue() {
+        ArrayList<Tuile> mobiles = Catalogue.creerMobiles();
+        Tuile depart = Catalogue.creerFixes()[0][0];
+        System.out.println("Mobiles : " + mobiles.size() + " (attendu 34)");
+        System.out.println(depart.getIdentifiant() + " fixe=" + depart.estFixe()
+                + " (attendu fixe_00_depart_bleu, true)");
+    }
+
+    // Reproduit le tableau du sujet avec des tuiles construites à la main
+    private static void verifierTableRotation() {
+        Tuile coude = new Tuile("mobile_coude_05", "L", "ES", "", false, "/x.png");
+        Tuile droit = new Tuile("mobile_droit_02", "I", "NS", "", false, "/x.png");
+        Tuile fantome = new Tuile("mobile_fantome", "T", "NEO", "fantome", false, "/x.png");
+        String[] attenduCoude   = {"ES", "SO", "NO", "NE"};
+        String[] attenduDroit   = {"NS", "EO", "NS", "EO"};
+        String[] attenduFantome = {"NEO", "NES", "ESO", "NSO"};
+        for (int q = 0; q < 4; q++) {
+            System.out.println(q + " quart(s) : "
+                    + coude.getOuvertures() + " (" + attenduCoude[q] + ")  "
+                    + droit.getOuvertures() + " (" + attenduDroit[q] + ")  "
+                    + fantome.getOuvertures() + " (" + attenduFantome[q] + ")");
+            coude.tournerHoraire();
+            droit.tournerHoraire();
+            fantome.tournerHoraire();
         }
+    }
+
+    // Après 4 quarts de tour, chaque mobile du catalogue doit être revenu à l'état initial
+    private static void verifierQuatreRotations() {
+        int erreurs = 0;
+        for (Tuile t : Catalogue.creerMobiles()) {
+            String avant = t.getOuvertures();
+            String id = t.getIdentifiant();
+            String objectif = t.getObjectif();
+            for (int i = 0; i < 4; i++) {
+                t.tournerHoraire();
+            }
+            if (!avant.equals(t.getOuvertures()) || t.getRotation() != 0
+                    || !id.equals(t.getIdentifiant()) || !objectif.equals(t.getObjectif())) {
+                erreurs++;
+                System.out.println("ERREUR sur " + id);
+            }
+        }
+        System.out.println("Erreurs après 4 rotations : " + erreurs + " (attendu 0)");
+    }
+
+    private static void verifierTuileFixe() {
+        Tuile depart = Catalogue.creerFixes()[0][0];
+        System.out.println("Rotation du départ : " + depart.tournerHoraire()
+                + " (attendu false), ouvertures : " + depart.getOuvertures()
+                + " (attendu ES)");
     }
 }
