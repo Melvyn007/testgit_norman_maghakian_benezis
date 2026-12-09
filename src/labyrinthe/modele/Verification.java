@@ -63,4 +63,25 @@ public class Verification {
                 + " (attendu false), ouvertures : " + depart.getOuvertures()
                 + " (attendu ES)");
     }
+    private static Tuile tuile(String id, String base, String objectif) {
+return new Tuile(id, "I", base, objectif, false, "/x.png");
+}
+private static Tuile[][] matriceUniforme(String base) {
+Tuile[][] m = new Tuile[7][7];
+for (int l = 0; l < 7; l++) {
+for (int c = 0; c < 7; c++) {
+m[l][c] = tuile("t" + l + c, base, "");
+}
+}
+return m;
+}
+private static Joueur pion(String nom, int l, int c) {
+Joueur j = new Joueur(nom, nom, 0, 0, new ArrayList<String>());
+j.placer(l, c);
+return j;
+}
+private static String pos(Joueur j) {
+return "(" + j.getLigne() + "," + j.getColonne() + ")";
+}
+
 }
