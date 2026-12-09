@@ -62,34 +62,7 @@ public class Plateau {
         }
         libre = mobiles.get(suivant);                    
     }
-        // Vérifie si deux cases voisines ont des portes ouvertes face à face
-    public boolean sontReliees(int l1, int c1, int l2, int c2) {
-        if (!estDansPlateau(l1, c1) || !estDansPlateau(l2, c2)) {
-            return false;
-        }
-        Tuile t1 = getTuile(l1, c1);
-        Tuile t2 = getTuile(l2, c2);
-        if (t1 == null || t2 == null) {
-            return false;
-        }
-        
-        // Directions : 0 = Nord, 1 = Est, 2 = Sud, 3 = Ouest
-        if (l2 == l1 - 1 && c2 == c1) { // Voisin du Nord
-            return t1.estOuverte(0) && t2.estOuverte(2);
-        }
-        if (l2 == l1 + 1 && c2 == c1) { // Voisin du Sud
-            return t1.estOuverte(2) && t2.estOuverte(0);
-        }
-        if (l2 == l1 && c2 == c1 + 1) { // Voisin de l'Est
-            return t1.estOuverte(1) && t2.estOuverte(3);
-        }
-        if (l2 == l1 && c2 == c1 - 1) { // Voisin de l'Ouest
-            return t1.estOuverte(3) && t2.estOuverte(1);
-        }
-        return false; // Pas voisines (diagonale ou trop loin)
-    }
-
-    // Explore toutes les cases accessibles depuis (ligne, colonne)
+        // Vérifie si deux cases voisines ont des portes ouvertes face à face  // Explore toutes les cases accessibles depuis (ligne, colonne)
     public boolean[][] casesAccessibles(int ligne, int colonne) {
         boolean[][] visite = new boolean[7][7]; // Tout est à false au départ
         if (!estDansPlateau(ligne, colonne)) {
@@ -124,6 +97,32 @@ public class Plateau {
             }
         }
         return visite;
+    }
+    public boolean sontReliees(int l1, int c1, int l2, int c2) {
+        if (!estDansPlateau(l1, c1) || !estDansPlateau(l2, c2)) {
+            return false;
+        }
+        int dl = l2 - l1;
+        int dc = c2 - c1;
+        int porteDepart;
+        int porteArrivee;
+        if (dl == -1 && dc == 0) {          // voisine au nord
+            porteDepart = 0;
+            porteArrivee = 2;
+        } else if (dl == 1 && dc == 0) {    // voisine au sud
+            porteDepart = 2;
+            porteArrivee = 0;
+        } else if (dl == 0 && dc == 1) {    // voisine à l'est
+            porteDepart = 1;
+            porteArrivee = 3;
+        } else if (dl == 0 && dc == -1) {   // voisine à l'ouest
+            porteDepart = 3;
+            porteArrivee = 1;
+        } else {
+            return false;                   // diagonale ou même case
+        }
+        return cases[l1][c1].estOuverte(porteDepart)
+                && cases[l2][c2].estOuverte(porteArrivee);
     }
 
 }
