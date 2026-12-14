@@ -80,13 +80,13 @@ public class Verification {
         return m;
     }
 
-    private static joueur pion(String nom, int l, int c) {
-        joueur j = new joueur(nom, nom, 0, 0, new ArrayList<String>());
+    private static Joueur pion(String nom, int l, int c) {
+        Joueur j = new Joueur(nom, nom, 0, 0, new ArrayList<String>());
         j.placer(l, c);
         return j;
     }
 
-    private static String pos(joueur j) {
+    private static String pos(Joueur j) {
         return "(" + j.getLigne() + "," + j.getColonne() + ")";
     }
     
