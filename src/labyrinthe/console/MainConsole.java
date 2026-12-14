@@ -125,4 +125,58 @@ public class MainConsole {
         }
         System.out.println();
     }
+        private static boolean traiter(Partie partie, String ligneLue) {
+        String[] mots = ligneLue.trim().split("\\s+");
+        String commande = mots[0];
+
+        if (commande.equals("quitter")) {
+            System.out.println("Au revoir.");
+            return false;
+        } else if (commande.equals("etat")) {
+            afficherEtat(partie);
+        } else if (commande.equals("objectif")) {
+            afficherObjectif(partie);
+        } else if (commande.equals("aide")) {
+            afficherAide();
+        } else if (commande.equals("tourner")) {
+            partie.tournerLibre();
+            System.out.println(partie.getDernierMessage());
+            afficherEtat(partie);
+        } else if (commande.equals("inserer") && mots.length == 3) {
+            Integer rang = lireEntier(mots[2]);
+            if (rang == null) {
+                afficherAide();
+            } else {
+                boolean ok = partie.inserer(mots[1].toUpperCase(), rang);
+                System.out.println(partie.getDernierMessage());
+                if (ok) {
+                    afficherEtat(partie);
+                    afficherAccessibles(partie);
+                }
+            }
+        } else if (commande.equals("aller") && mots.length == 3) {
+            Integer l = lireEntier(mots[1]);
+            Integer c = lireEntier(mots[2]);
+            if (l == null || c == null) {
+                afficherAide();
+            } else {
+                terminerCommande(partie, partie.deplacer(l, c));
+            }
+        } else if (commande.equals("rester")) {
+            terminerCommande(partie, partie.passer());
+        } else {
+            afficherAide();                // saisie incorrecte : jamais de plantage
+        }
+        return true;
+    }
+
+    private static void terminerCommande(Partie partie, boolean ok) {
+        System.out.println(partie.getDernierMessage());
+        if (ok) {
+            afficherEtat(partie);
+            if (partie.estTerminee()) {
+                System.out.println("Victoire de " + partie.getGagnant().getNom() + " !");
+            }
+        }
+    }
 }
