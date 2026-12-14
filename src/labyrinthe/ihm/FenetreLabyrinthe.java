@@ -4,19 +4,41 @@
  */
 package labyrinthe.ihm;
 
-/**
- *
- * @author thier
- */
-public class FenetreLabyrinthe extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreLabyrinthe.class.getName());
+import java.util.Random;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import labyrinthe.modele.Partie;
+import labyrinthe.modele.Scenario;
+import labyrinthe.modele.Tuile;
 
-    /**
-     * Creates new form FenetreLabyrinthe
-     */
-    public FenetreLabyrinthe() {
-        initComponents();
+  
+
+    public class FenetreLabyrinthe extends javax.swing.JFrame {
+
+        private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreLabyrinthe.class.getName());
+
+        /**
+         * Creates new form FenetreLabyrinthe
+         */
+        private Partie partie;
+        private final Images images = new Images();
+        private final JButton[][] boutonsCases = new JButton[7][7];
+        private final JButton[][] boutonsInsertion = new JButton[4][3];
+        private int ligneSelectionnee = -1;
+        private int colonneSelectionnee = -1;
+        private boolean objectifVisible = false;
+        private boolean demonstration;
+
+        public FenetreLabyrinthe(boolean demonstration) {
+            this.demonstration = demonstration;
+            initComponents();
+            installerPlateau();
+            partie = demonstration ? Scenario.creerDemonstration() : new Partie(3, new Random());
+            rafraichirCases(new boolean[7][7]);
+            rafraichirLibre();
+            pack();
+        }
     }
 
     /**
