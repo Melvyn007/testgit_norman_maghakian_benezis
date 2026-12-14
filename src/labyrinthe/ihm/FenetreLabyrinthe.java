@@ -12,33 +12,117 @@ import labyrinthe.modele.Partie;
 import labyrinthe.modele.Scenario;
 import labyrinthe.modele.Tuile;
 
-  
+public class FenetreLabyrinthe extends javax.swing.JFrame {
 
-    public class FenetreLabyrinthe extends javax.swing.JFrame {
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreLabyrinthe.class.getName());
 
-        private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreLabyrinthe.class.getName());
+    /**
+     * Creates new form FenetreLabyrinthe
+     */
+    private Partie partie;
+    private final Images images = new Images();
+    private final JButton[][] boutonsCases = new JButton[7][7];
+    private final JButton[][] boutonsInsertion = new JButton[4][3];
+    private int ligneSelectionnee = -1;
+    private int colonneSelectionnee = -1;
+    private boolean objectifVisible = false;
+    private boolean demonstration;
 
-        /**
-         * Creates new form FenetreLabyrinthe
-         */
-        private Partie partie;
-        private final Images images = new Images();
-        private final JButton[][] boutonsCases = new JButton[7][7];
-        private final JButton[][] boutonsInsertion = new JButton[4][3];
-        private int ligneSelectionnee = -1;
-        private int colonneSelectionnee = -1;
-        private boolean objectifVisible = false;
-        private boolean demonstration;
+    public FenetreLabyrinthe(boolean demonstration) {
+        this.demonstration = demonstration;
+        initComponents();
+        choixJoueurs.setSelectedItem("3");
+        installerPlateau();
+        partie = demonstration ? Scenario.creerDemonstration() : new Partie(3, new Random());
+        rafraichirCases(new boolean[7][7]);
+        rafraichirLibre();
+        pack();
+    }
 
-        public FenetreLabyrinthe(boolean demonstration) {
-            this.demonstration = demonstration;
-            initComponents();
-            installerPlateau();
-            partie = demonstration ? Scenario.creerDemonstration() : new Partie(3, new Random());
-            rafraichirCases(new boolean[7][7]);
-            rafraichirLibre();
-            pack();
+    private JButton creerBouton() {
+        JButton b = new JButton();
+        b.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        b.setPreferredSize(new java.awt.Dimension(64, 64));
+        b.setFocusPainted(false);
+        return b;
+    }
+
+    private int numeroCote(String cote) {
+        return "NESO".indexOf(cote);       // N0, E1, S2, O3
+    }
+
+    private void installerPlateau() {
+        zonePlateau.setLayout(new java.awt.GridLayout(9, 9, 0, 0));
+        for (int r = 0; r < 9; r++) {
+            for (int c = 0; c < 9; c++) {
+                if (r >= 1 && r <= 7 && c >= 1 && c <= 7) {
+                    final int ligne = r - 1;
+                    final int colonne = c - 1;
+                    JButton bouton = creerBouton();
+                    bouton.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+                    bouton.addActionListener(e -> selectionner(ligne, colonne));
+                    boutonsCases[ligne][colonne] = bouton;
+                    zonePlateau.add(bouton);
+                    continue;
+                }
+                String cote = null;
+                int rang = 0;
+                if (r == 0 && c % 2 == 0 && c >= 2 && c <= 6) {
+                    cote = "N";
+                    rang = c - 1;
+                } else if (r == 8 && c % 2 == 0 && c >= 2 && c <= 6) {
+                    cote = "S";
+                    rang = c - 1;
+                } else if (c == 0 && r % 2 == 0 && r >= 2 && r <= 6) {
+                    cote = "O";
+                    rang = r - 1;
+                } else if (c == 8 && r % 2 == 0 && r >= 2 && r <= 6) {
+                    cote = "E";
+                    rang = r - 1;
+                }
+                if (cote == null) {
+                    zonePlateau.add(new JLabel());          // emplacement vide
+                } else {
+                    final String coteFinal = cote;
+                    final int rangFinal = rang;
+                    JButton bouton = creerBouton();
+                    bouton.setText(cote + rang);
+                    bouton.addActionListener(e -> insererDepuis(coteFinal, rangFinal));
+                    boutonsInsertion[numeroCote(cote)][(rang - 1) / 2] = bouton;
+                    zonePlateau.add(bouton);
+                }
+            }
         }
+    }
+
+    // Provisoire : seront remplacées à J7
+    private void selectionner(int ligne, int colonne) {
+    }
+
+    private void insererDepuis(String cote, int rang) {
+    }
+
+    private void rafraichirCases(boolean[][] accessible) {
+        for (int l = 0; l < 7; l++) {
+            for (int c = 0; c < 7; c++) {
+                boolean choisie = (l == ligneSelectionnee && c == colonneSelectionnee);
+                ImageIcon icone = images.casePlateau(partie, l, c, accessible[l][c], choisie);
+                boutonsCases[l][c].setIcon(icone);
+                boutonsCases[l][c].setDisabledIcon(icone);
+                boutonsCases[l][c].setText("");
+                Tuile t = partie.getPlateau().getTuile(l, c);
+                boutonsCases[l][c].setToolTipText("(" + l + "," + c + ") ouvertures "
+                        + t.getOuvertures()
+                        + (t.getObjectif().equals("") ? "" : ", objectif " + t.getObjectif()));
+            }
+        }
+    }
+
+    private void rafraichirLibre() {
+        Tuile libre = partie.getPlateau().getLibre();
+        lblLibre.setIcon(images.tuile(libre));
+        lblLibre.setText("Libre : " + libre.getOuvertures()
+                + (libre.getObjectif().equals("") ? "" : " (" + libre.getObjectif() + ")"));
     }
 
     /**
@@ -133,7 +217,8 @@ import labyrinthe.modele.Tuile;
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnTournerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTournerActionPerformed
-        // TODO add your handling code here:
+        partie.getPlateau().getLibre().tournerHoraire();   // provisoire, remplacé à J7
+        rafraichirLibre();
     }//GEN-LAST:event_btnTournerActionPerformed
 
     private void choixJoueursActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_choixJoueursActionPerformed
