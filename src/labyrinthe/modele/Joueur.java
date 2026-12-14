@@ -92,6 +92,9 @@ public class Joueur {
             colonne = (colonne + 6) % 7;
         }
     }
+        public ArrayList<String> getObjectifs() {
+        return new ArrayList<>(objectifs);   // copie : on n'expose pas la liste interne
+    }
 
 }
 
