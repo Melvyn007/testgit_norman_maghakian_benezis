@@ -13,7 +13,7 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import labyrinthe.modele.Catalogue;
-import labyrinthe.modele.Joueur;
+import labyrinthe.modele.joueur;
 import labyrinthe.modele.Partie;
 import labyrinthe.modele.Tuile;
 
@@ -87,7 +87,7 @@ public final class Images {
         int[] x = {14, 49, 49, 14};
         int[] y = {14, 49, 14, 49};
         for (int i = 0; i < partie.getNombreJoueurs(); i++) {
-            Joueur j = partie.getJoueur(i);
+            joueur j = partie.getJoueur(i);
             if (j.getLigne() == ligne && j.getColonne() == colonne) {
                 g.setColor(couleur(j.getCouleur()));
                 g.fillOval(x[i] - 9, y[i] - 9, 18, 18);

@@ -24,7 +24,7 @@ public class joueur {
     private int rangObjectif;
 
     // Constructeur : appelé quand on crée un nouveau joueur
-    public Joueur(String nom, String couleur, int ligneDepart,
+    public joueur(String nom, String couleur, int ligneDepart,
                   int colonneDepart, ArrayList<String> objectifs) {
         this.nom = nom;
         this.couleur = couleur;

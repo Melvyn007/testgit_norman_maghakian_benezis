@@ -26,9 +26,9 @@ public final class Scenario {
         objectifsBleu.add("epee");
         ArrayList<String> objectifsRouge = new ArrayList<>();
         objectifsRouge.add("livre");
-        ArrayList<Joueur> joueurs = new ArrayList<>();
-        joueurs.add(new Joueur("Bleu", "bleu", 0, 0, objectifsBleu));
-        joueurs.add(new Joueur("Rouge", "rouge", 6, 6, objectifsRouge));
+        ArrayList<joueur> joueurs = new ArrayList<>();
+        joueurs.add(new joueur("Bleu", "bleu", 0, 0, objectifsBleu));
+        joueurs.add(new joueur("Rouge", "rouge", 6, 6, objectifsRouge));
         return new Partie(plateau, joueurs);
     }
 }

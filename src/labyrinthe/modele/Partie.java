@@ -11,7 +11,7 @@ import java.util.Random;
 public class Partie {
 
     private Plateau plateau;
-    private ArrayList<Joueur> joueurs;
+    private ArrayList<joueur> joueurs;
     private int numeroActif;
     private String phase; // INSERTION, DEPLACEMENT, TERMINEE
     private String coteInterdit; // "" au debut
@@ -36,13 +36,13 @@ public class Partie {
         }
         joueurs = new ArrayList<>();
         for (int i = 0; i < nombreJoueurs; i++) {
-            joueurs.add(new Joueur(noms[i], couleurs[i], lignes[i], colonnes[i],
+            joueurs.add(new joueur(noms[i], couleurs[i], lignes[i], colonnes[i],
                     listes.get(i)));
         }
         initialiser();
     }
 
-    public Partie(Plateau plateau, ArrayList<Joueur> joueurs) {
+    public Partie(Plateau plateau, ArrayList<joueur> joueurs) {
         this.plateau = plateau;
         this.joueurs = new ArrayList<>(joueurs); // copie la liste, pas les pions
         initialiser();
@@ -65,7 +65,7 @@ public class Partie {
         return joueurs.size();
     }
 
-    public Joueur getJoueurActif() {
+    public joueur getJoueurActif() {
         return joueurs.get(numeroActif);
     }
 
@@ -89,14 +89,14 @@ public class Partie {
         return phase.equals("TERMINEE");
     }
 
-    public Joueur getJoueur(int numero) {
+    public joueur getJoueur(int numero) {
         if (numero < 0 || numero >= joueurs.size()) {
             return null;
         }
         return joueurs.get(numero);
     }
 
-    public Joueur getGagnant() {
+    public joueur getGagnant() {
         if (numeroGagnant == -1) {
             return null;
         }
@@ -151,7 +151,7 @@ public class Partie {
             return false; // rien d'autre ne change
         }
         plateau.decaler(cote, rang);
-        for (Joueur j : joueurs) {
+        for (joueur j : joueurs) {
             j.subirDecalage(cote, rang);
         }
         coteInterdit = oppose(cote);
@@ -172,7 +172,7 @@ public class Partie {
             dernierMessage = "Cette case n'existe pas.";
             return false;
         }
-        Joueur actif = getJoueurActif();
+        joueur actif = getJoueurActif();
         boolean[][] accessible = plateau.casesAccessibles(actif.getLigne(), actif.getColonne());
         if (!accessible[ligne][colonne]) {
             dernierMessage = "Case inaccessible : un mur bloque le chemin.";
@@ -200,7 +200,7 @@ public class Partie {
     }
 
     public boolean passer() {
-        Joueur actif = getJoueurActif();
+        joueur actif = getJoueurActif();
         return deplacer(actif.getLigne(), actif.getColonne());
     }
 }

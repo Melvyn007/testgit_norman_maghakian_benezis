@@ -80,13 +80,13 @@ public class Verification {
         return m;
     }
 
-    private static Joueur pion(String nom, int l, int c) {
-        Joueur j = new Joueur(nom, nom, 0, 0, new ArrayList<String>());
+    private static joueur pion(String nom, int l, int c) {
+        joueur j = new joueur(nom, nom, 0, 0, new ArrayList<String>());
         j.placer(l, c);
         return j;
     }
 
-    private static String pos(Joueur j) {
+    private static String pos(joueur j) {
         return "(" + j.getLigne() + "," + j.getColonne() + ")";
     }
     
@@ -107,7 +107,7 @@ public class Verification {
         ArrayList<String> obj = new ArrayList<>();
         obj.add("epee");
         obj.add("livre");
-        Joueur bleu = new Joueur("Bleu", "bleu", 0, 0, obj);
+        joueur bleu = new joueur("Bleu", "bleu", 0, 0, obj);
         int r0 = 0, r1 = 0, r2 = 0, r3 = 0;
         bleu.verifierObjectif(tuile("vide", "NS", ""));
         r0 = bleu.getNombreRestant();
@@ -121,20 +121,20 @@ public class Verification {
             +	" (2 1 1 0), courant : [" + bleu.getObjectifCourant() + "] ([])");
 }
 private static void verifierTransport() {
-    Joueur bleu = pion("Bleu", 1, 6);
-    Joueur rouge = pion("Rouge", 1, 2);
-    Joueur vert = pion("Vert", 2, 2);
-    for (Joueur j : new Joueur[]{bleu, rouge, vert}) {
+    joueur bleu = pion("Bleu", 1, 6);
+    joueur rouge = pion("Rouge", 1, 2);
+    joueur vert = pion("Vert", 2, 2);
+    for (joueur j : new joueur[]{bleu, rouge, vert}) {
 j.subirDecalage("O", 1);
 }
     System.out.println("O1 : " + pos(bleu) + pos(rouge) + pos(vert)
         +	" ((1,0)(1,3)(2,2))");
-    Joueur a = pion("A", 0, 3);
-    Joueur b = pion("B", 0, 3);
+    joueur a = pion("A", 0, 3);
+    joueur b = pion("B", 0, 3);
     a.subirDecalage("S", 3);
     b.subirDecalage("S", 3);
     System.out.println("S3 : " + pos(a) + pos(b) + " ((6,3)(6,3))");
-    Joueur z = pion("Z", 1, 2);
+    joueur z = pion("Z", 1, 2);
     z.subirDecalage("N", 2);
     z.subirDecalage("X", 1);
     System.out.println("Invalides : " + pos(z) + " ((1,2))");

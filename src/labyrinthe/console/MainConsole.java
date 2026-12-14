@@ -7,7 +7,7 @@ package labyrinthe.console;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
-import labyrinthe.modele.Joueur;
+import labyrinthe.modele.joueur;
 import labyrinthe.modele.Partie;
 import labyrinthe.modele.Plateau;
 import labyrinthe.modele.Scenario;
@@ -92,7 +92,7 @@ public class MainConsole {
         }
         System.out.println("Pions :");
         for (int i = 0; i < partie.getNombreJoueurs(); i++) {
-            Joueur j = partie.getJoueur(i);
+            joueur j = partie.getJoueur(i);
             System.out.println("  " + j.getNom() + " en (" + j.getLigne() + ","
                     + j.getColonne() + "), objectifs restants : " + j.getNombreRestant());
         }
@@ -107,7 +107,7 @@ public class MainConsole {
     }
 
     private static void afficherObjectif(Partie partie) {
-        Joueur actif = partie.getJoueurActif();
+        joueur actif = partie.getJoueurActif();
         if (actif.aTermineObjectifs()) {
             System.out.println("Retour au départ en (" + actif.getLigneDepart() + ","
                     + actif.getColonneDepart() + ")");
@@ -117,7 +117,7 @@ public class MainConsole {
     }
 
     private static void afficherAccessibles(Partie partie) {
-        Joueur actif = partie.getJoueurActif();
+        joueur actif = partie.getJoueurActif();
         boolean[][] acc = partie.getPlateau().casesAccessibles(actif.getLigne(), actif.getColonne());
         System.out.print("Cases accessibles :");
         for (int l = 0; l < 7; l++) {
