@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package labyrinthe.console;
+
 import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
@@ -11,12 +12,14 @@ import labyrinthe.modele.Partie;
 import labyrinthe.modele.Plateau;
 import labyrinthe.modele.Scenario;
 import labyrinthe.modele.Tuile;
+
 /**
  *
  * @author basti
  */
 public class MainConsole {
-     public static void main(String[] args) {
+
+    public static void main(String[] args) {
         Scanner clavier = new Scanner(System.in);
         boolean demo = Arrays.asList(args).contains("--demo");
         Partie partie;
@@ -58,7 +61,8 @@ public class MainConsole {
                 + "aller 2 0 | rester | aide | quitter");
         System.out.println("Lignes et colonnes de 0 à 6. Côtés : N, E, S, O. Rangs : 1, 3 ou 5.");
     }
-        private static void afficherEtat(Partie partie) {
+
+    private static void afficherEtat(Partie partie) {
         Plateau p = partie.getPlateau();
         System.out.println();
         System.out.println("Joueur actif : " + partie.getJoueurActif().getNom()
@@ -125,7 +129,8 @@ public class MainConsole {
         }
         System.out.println();
     }
-        private static boolean traiter(Partie partie, String ligneLue) {
+
+    private static boolean traiter(Partie partie, String ligneLue) {
         String[] mots = ligneLue.trim().split("\\s+");
         String commande = mots[0];
 
@@ -178,5 +183,73 @@ public class MainConsole {
                 System.out.println("Victoire de " + partie.getGagnant().getNom() + " !");
             }
         }
+    }
+
+    private static void afficherEtat(Partie partie) {
+        Plateau p = partie.getPlateau();
+        System.out.println();
+        System.out.println("Joueur actif : " + partie.getJoueurActif().getNom()
+                + " - phase " + partie.getPhase());
+        System.out.print("      ");
+        for (int c = 0; c < 7; c++) {
+            System.out.print(String.format("%-7s", c));
+        }
+        System.out.println();
+        for (int l = 0; l < 7; l++) {
+            System.out.print(String.format("%-6s", l));
+            for (int c = 0; c < 7; c++) {
+                Tuile t = p.getTuile(l, c);
+                String cellule = (t.estFixe() ? "F" : "M") + t.getOuvertures();
+                System.out.print(String.format("%-7s", cellule));
+            }
+            System.out.println();
+        }
+        System.out.println("Objectifs sur le plateau :");
+        for (int l = 0; l < 7; l++) {
+            for (int c = 0; c < 7; c++) {
+                String objectif = p.getTuile(l, c).getObjectif();
+                if (!objectif.equals("")) {
+                    System.out.println("  " + objectif + " en (" + l + "," + c + ")");
+                }
+            }
+        }
+        System.out.println("Pions :");
+        for (int i = 0; i < partie.getNombreJoueurs(); i++) {
+            Joueur j = partie.getJoueur(i);
+            System.out.println("  " + j.getNom() + " en (" + j.getLigne() + ","
+                    + j.getColonne() + "), objectifs restants : " + j.getNombreRestant());
+        }
+        Tuile libre = p.getLibre();
+        System.out.println("Tuile libre : " + libre.getIdentifiant() + ", ouvertures "
+                + libre.getOuvertures()
+                + (libre.getObjectif().equals("") ? "" : ", objectif " + libre.getObjectif()));
+        if (!partie.getCoteInterdit().equals("")) {
+            System.out.println("Entrée interdite : " + partie.getCoteInterdit()
+                    + partie.getRangInterdit());
+        }
+    }
+
+    private static void afficherObjectif(Partie partie) {
+        Joueur actif = partie.getJoueurActif();
+        if (actif.aTermineObjectifs()) {
+            System.out.println("Retour au départ en (" + actif.getLigneDepart() + ","
+                    + actif.getColonneDepart() + ")");
+        } else {
+            System.out.println("Votre objectif : " + actif.getObjectifCourant());
+        }
+    }
+
+    private static void afficherAccessibles(Partie partie) {
+        Joueur actif = partie.getJoueurActif();
+        boolean[][] acc = partie.getPlateau().casesAccessibles(actif.getLigne(), actif.getColonne());
+        System.out.print("Cases accessibles :");
+        for (int l = 0; l < 7; l++) {
+            for (int c = 0; c < 7; c++) {
+                if (acc[l][c]) {
+                    System.out.print(" (" + l + "," + c + ")");
+                }
+            }
+        }
+        System.out.println();
     }
 }
