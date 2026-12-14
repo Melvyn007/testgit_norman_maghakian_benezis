@@ -3,14 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package labyrinthe.modele;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
+
 /**
  *
  * @author basti
  */
 public class Plateau {
+
     private Tuile[][] cases;
     private Tuile libre;
 
@@ -41,8 +44,9 @@ public class Plateau {
     public Tuile getLibre() {
         return libre;
     }
-        public Plateau(Random hasard) {
-        cases = Catalogue.creerFixes();                  
+
+    public Plateau(Random hasard) {
+        cases = Catalogue.creerFixes();
         ArrayList<Tuile> mobiles = Catalogue.creerMobiles();
         Collections.shuffle(mobiles, hasard);
         for (Tuile t : mobiles) {
@@ -54,15 +58,16 @@ public class Plateau {
         int suivant = 0;
         for (int l = 0; l < 7; l++) {
             for (int c = 0; c < 7; c++) {
-                if (cases[l][c] == null) {               
+                if (cases[l][c] == null) {
                     cases[l][c] = mobiles.get(suivant);
                     suivant++;
                 }
             }
         }
-        libre = mobiles.get(suivant);                    
+        libre = mobiles.get(suivant);
     }
-        // Vérifie si deux cases voisines ontdes portes ouvertes face à face  // Explore toutes les cases accessibles depuis (ligne, colonne)
+    // Vérifie si deux cases voisines ontdes portes ouvertes face à face  // Explore toutes les cases accessibles depuis (ligne, colonne)
+
     public boolean sontReliees(int l1, int c1, int l2, int c2) {
         if (!estDansPlateau(l1, c1) || !estDansPlateau(l2, c2)) {
             return false;
@@ -89,6 +94,7 @@ public class Plateau {
         return cases[l1][c1].estOuverte(porteDepart)
                 && cases[l2][c2].estOuverte(porteArrivee);
     }
+
     public boolean[][] casesAccessibles(int ligne, int colonne) {
         boolean[][] visite = new boolean[7][7];
         if (!estDansPlateau(ligne, colonne)) {
@@ -114,4 +120,47 @@ public class Plateau {
         return visite;
     }
 
+    public boolean estInsertionGeometrique(String cote, int rang) {
+        if (cote == null) {
+            return false;
+        }
+        boolean coteValide = cote.equals("N") || cote.equals("E")
+                || cote.equals("S") || cote.equals("O");
+        boolean rangValide = rang == 1 || rang == 3 || rang == 5;
+        return coteValide && rangValide;
+    }
+
+    public boolean decaler(String cote, int rang) {
+        if (!estInsertionGeometrique(cote, rang)) {
+            return false;                       // rien n'est modifié
+        }
+        Tuile sortante;
+        if (cote.equals("N")) {                 // colonne, vers le bas
+            sortante = cases[6][rang];
+            for (int l = 6; l >= 1; l--) {
+                cases[l][rang] = cases[l - 1][rang];
+            }
+            cases[0][rang] = libre;
+        } else if (cote.equals("S")) {          // colonne, vers le haut
+            sortante = cases[0][rang];
+            for (int l = 0; l <= 5; l++) {
+                cases[l][rang] = cases[l + 1][rang];
+            }
+            cases[6][rang] = libre;
+        } else if (cote.equals("O")) {          // ligne, vers la droite
+            sortante = cases[rang][6];
+            for (int c = 6; c >= 1; c--) {
+                cases[rang][c] = cases[rang][c - 1];
+            }
+            cases[rang][0] = libre;
+        } else {                                // "E" : ligne, vers la gauche
+            sortante = cases[rang][0];
+            for (int c = 0; c <= 5; c++) {
+                cases[rang][c] = cases[rang][c + 1];
+            }
+            cases[rang][6] = libre;
+        }
+        libre = sortante;
+        return true;
+    }
 }
