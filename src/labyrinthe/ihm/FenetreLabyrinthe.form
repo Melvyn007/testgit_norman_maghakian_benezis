@@ -75,7 +75,7 @@
         </Component>
         <Component class="javax.swing.JButton" name="btnTourner">
           <Properties>
-            <Property name="text" type="java.lang.String" value="btnTourner"/>
+            <Property name="text" type="java.lang.String" value="Tourner la tuile libre"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTournerActionPerformed"/>
@@ -90,7 +90,7 @@
         </Component>
         <Component class="javax.swing.JButton" name="btnObjectif">
           <Properties>
-            <Property name="text" type="java.lang.String" value="btnObjectif"/>
+            <Property name="text" type="java.lang.String" value="Afficher mon Objectif"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="lblDestination">
@@ -100,12 +100,12 @@
         </Component>
         <Component class="javax.swing.JButton" name="btnValider">
           <Properties>
-            <Property name="text" type="java.lang.String" value="btnValider"/>
+            <Property name="text" type="java.lang.String" value="Valider le d&#xe9;placement"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="btnRester">
           <Properties>
-            <Property name="text" type="java.lang.String" value="btnRester"/>
+            <Property name="text" type="java.lang.String" value="Rester sur place"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="lblProgression">
@@ -121,11 +121,10 @@
         <Component class="javax.swing.JComboBox" name="choixJoueurs">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="4">
-                <StringItem index="0" value="1"/>
-                <StringItem index="1" value="2"/>
-                <StringItem index="2" value="3"/>
-                <StringItem index="3" value="4"/>
+              <StringArray count="3">
+                <StringItem index="0" value="2"/>
+                <StringItem index="1" value="3"/>
+                <StringItem index="2" value="4"/>
               </StringArray>
             </Property>
           </Properties>
@@ -138,7 +137,7 @@
         </Component>
         <Component class="javax.swing.JButton" name="btnNouvelle">
           <Properties>
-            <Property name="text" type="java.lang.String" value="btnNouvelle"/>
+            <Property name="text" type="java.lang.String" value="Nouvelle partie"/>
           </Properties>
         </Component>
       </SubComponents>

@@ -71,7 +71,7 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         lblLibre.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         zoneCommande.add(lblLibre);
 
-        btnTourner.setText("btnTourner");
+        btnTourner.setText("Tourner la tuile libre");
         btnTourner.addActionListener(this::btnTournerActionPerformed);
         zoneCommande.add(btnTourner);
 
@@ -80,16 +80,16 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         lblObjectif.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         zoneCommande.add(lblObjectif);
 
-        btnObjectif.setText("btnObjectif");
+        btnObjectif.setText("Afficher mon Objectif");
         zoneCommande.add(btnObjectif);
 
         lblDestination.setText("Aucune Destination");
         zoneCommande.add(lblDestination);
 
-        btnValider.setText("btnValider");
+        btnValider.setText("Valider le déplacement");
         zoneCommande.add(btnValider);
 
-        btnRester.setText("btnRester");
+        btnRester.setText("Rester sur place");
         zoneCommande.add(btnRester);
 
         lblProgression.setText("lblProgression");
@@ -98,11 +98,11 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         lblMessage.setText("lblMessage");
         zoneCommande.add(lblMessage);
 
-        choixJoueurs.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4" }));
+        choixJoueurs.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "2", "3", "4" }));
         choixJoueurs.addActionListener(this::choixJoueursActionPerformed);
         zoneCommande.add(choixJoueurs);
 
-        btnNouvelle.setText("btnNouvelle");
+        btnNouvelle.setText("Nouvelle partie");
         zoneCommande.add(btnNouvelle);
 
         getContentPane().add(zoneCommande, java.awt.BorderLayout.CENTER);
@@ -118,30 +118,6 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_choixJoueursActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FenetreLabyrinthe().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnNouvelle;
