@@ -91,53 +91,53 @@ public class Verification {
     }
     
     private static void verifierArbitrage() {
-    Partie p = new Partie(2, new Random(5));
-    boolean a = p.inserer("N", 3);
-    boolean b = p.inserer("N", 3);  // refusé : phase DEPLACEMENT
-    boolean c = p.tournerLibre();   // refusé aussi
-    boolean d = p.passer();         // Bleu reste sur place
-    System.out.println("Bleu : " + a + " " + b + " " + c + " " + d
+        Partie p = new Partie(2, new Random(5));
+        boolean a = p.inserer("N", 3);
+        boolean b = p.inserer("N", 3);  // refusé : phase DEPLACEMENT
+        boolean c = p.tournerLibre();   // refusé aussi
+        boolean d = p.passer();         // Bleu reste sur place
+        System.out.println("Bleu : " + a + " " + b + " " + c + " " + d
             + " (true false false true), actif : " + p.getJoueurActif().getNom()
             + " (Rouge), interdit : " + p.getCoteInterdit() + p.getRangInterdit()
             + " (S3)");
-    boolean e = p.inserer("S", 3);
-    boolean f = p.inserer("N", 3);
-    System.out.println("Rouge : " + e + " " + f + " (false true)");
+        boolean e = p.inserer("S", 3);
+        boolean f = p.inserer("N", 3);
+        System.out.println("Rouge : " + e + " " + f + " (false true)");
 }   private static void verifierJoueur() {
-ArrayList<String> obj = new ArrayList<>();
-obj.add("epee");
-obj.add("livre");
-Joueur bleu = new Joueur("Bleu", "bleu", 0, 0, obj);
-int r0 = 0, r1 = 0, r2 = 0, r3 = 0;
-bleu.verifierObjectif(tuile("vide", "NS", ""));
-r0 = bleu.getNombreRestant();
-bleu.verifierObjectif(tuile("e", "NS", "epee"));
-r1 = bleu.getNombreRestant();
-bleu.verifierObjectif(tuile("e", "NS", "epee"));
-r2 = bleu.getNombreRestant();
-bleu.verifierObjectif(tuile("l", "NS", "livre"));
-r3 = bleu.getNombreRestant();
-System.out.println("Restants : " + r0 + " " + r1 + " " + r2 + " " + r3
-        +	" (2 1 1 0), courant : [" + bleu.getObjectifCourant() + "] ([])");
+        ArrayList<String> obj = new ArrayList<>();
+        obj.add("epee");
+        obj.add("livre");
+        Joueur bleu = new Joueur("Bleu", "bleu", 0, 0, obj);
+        int r0 = 0, r1 = 0, r2 = 0, r3 = 0;
+        bleu.verifierObjectif(tuile("vide", "NS", ""));
+        r0 = bleu.getNombreRestant();
+        bleu.verifierObjectif(tuile("e", "NS", "epee"));
+        r1 = bleu.getNombreRestant();
+        bleu.verifierObjectif(tuile("e", "NS", "epee"));
+        r2 = bleu.getNombreRestant();
+        bleu.verifierObjectif(tuile("l", "NS", "livre"));
+        r3 = bleu.getNombreRestant();
+        System.out.println("Restants : " + r0 + " " + r1 + " " + r2 + " " + r3
+            +	" (2 1 1 0), courant : [" + bleu.getObjectifCourant() + "] ([])");
 }
 private static void verifierTransport() {
-Joueur bleu = pion("Bleu", 1, 6);
-Joueur rouge = pion("Rouge", 1, 2);
-Joueur vert = pion("Vert", 2, 2);
-for (Joueur j : new Joueur[]{bleu, rouge, vert}) {
+    Joueur bleu = pion("Bleu", 1, 6);
+    Joueur rouge = pion("Rouge", 1, 2);
+    Joueur vert = pion("Vert", 2, 2);
+    for (Joueur j : new Joueur[]{bleu, rouge, vert}) {
 j.subirDecalage("O", 1);
 }
-System.out.println("O1 : " + pos(bleu) + pos(rouge) + pos(vert)
+    System.out.println("O1 : " + pos(bleu) + pos(rouge) + pos(vert)
         +	" ((1,0)(1,3)(2,2))");
-Joueur a = pion("A", 0, 3);
-Joueur b = pion("B", 0, 3);
-a.subirDecalage("S", 3);
-b.subirDecalage("S", 3);
-System.out.println("S3 : " + pos(a) + pos(b) + " ((6,3)(6,3))");
-Joueur z = pion("Z", 1, 2);
-z.subirDecalage("N", 2);
-z.subirDecalage("X", 1);
-System.out.println("Invalides : " + pos(z) + " ((1,2))");
+    Joueur a = pion("A", 0, 3);
+    Joueur b = pion("B", 0, 3);
+    a.subirDecalage("S", 3);
+    b.subirDecalage("S", 3);
+    System.out.println("S3 : " + pos(a) + pos(b) + " ((6,3)(6,3))");
+    Joueur z = pion("Z", 1, 2);
+    z.subirDecalage("N", 2);
+    z.subirDecalage("X", 1);
+    System.out.println("Invalides : " + pos(z) + " ((1,2))");
 }   
 }
 
