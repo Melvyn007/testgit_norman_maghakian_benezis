@@ -342,6 +342,7 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         zoneCommande.add(btnValider);
 
         btnRester.setText("Rester sur place");
+        btnRester.addActionListener(this::btnResterActionPerformed);
         zoneCommande.add(btnRester);
 
         lblProgression.setText("lblProgression");
@@ -373,7 +374,7 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
     }//GEN-LAST:event_choixJoueursActionPerformed
 
     private void btnValiderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnValiderActionPerformed
-            rester();        // TODO add your handling code here:
+            validerDestination();        // TODO add your handling code here:
     }//GEN-LAST:event_btnValiderActionPerformed
 
     private void btnObjectifActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObjectifActionPerformed
@@ -381,9 +382,22 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
     }//GEN-LAST:event_btnObjectifActionPerformed
 
     private void btnNouvelleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNouvelleActionPerformed
-            nouvellePartie();
+                    if (!partie.estTerminee()) {
+            int choix = javax.swing.JOptionPane.showConfirmDialog(this,
+                    "Abandonner la partie en cours ?", "Nouvelle partie",
+                    javax.swing.JOptionPane.YES_NO_OPTION);
+            if (choix != javax.swing.JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+        nouvellePartie();
+
         // TODO add your handling code here:
     }//GEN-LAST:event_btnNouvelleActionPerformed
+
+    private void btnResterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResterActionPerformed
+            rester();// TODO add your handling code here:
+    }//GEN-LAST:event_btnResterActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
