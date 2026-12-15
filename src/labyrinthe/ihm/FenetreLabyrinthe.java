@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import labyrinthe.modele.Partie;
 import labyrinthe.modele.Scenario;
 import labyrinthe.modele.Tuile;
+import labyrinthe.modele.joueur;
 
 public class FenetreLabyrinthe extends javax.swing.JFrame {
 
@@ -96,11 +97,63 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
     }
 
     // Provisoire : seront remplacées à J7
-    private void selectionner(int ligne, int colonne) {
+   private void effacerSelection() {
+     ligneSelectionnee = -1;
+     colonneSelectionnee = -1;
+ }
+
+ private void selectionner(int ligne, int colonne) {
+     if (!partie.getPhase().equals("DEPLACEMENT")) {
+         return;
+     }
+     joueur actif = partie.getJoueurActif();
+     boolean[][] acc = partie.getPlateau().casesAccessibles(actif.getLigne(), actif.getColonne());
+     if (acc[ligne][colonne]) {
+         ligneSelectionnee = ligne;      // on mémorise seulement : le pion ne bouge pas
+         colonneSelectionnee = colonne;
+     }
+     actualiser();
+ }
+
+ private void tournerLibre() {
+     partie.tournerLibre();
+     actualiser();
+ }
+
+ private void insererDepuis(String cote, int rang) {
+     if (partie.inserer(cote, rang)) {
+         effacerSelection();
+     }
+     actualiser();                       // dans tous les cas, pour afficher le message
+ }
+     private void validerDestination() {
+        if (ligneSelectionnee < 0) {
+            lblMessage.setText("Sélectionnez d'abord une destination.");
+            return;
+        }
+        if (partie.deplacer(ligneSelectionnee, colonneSelectionnee)) {
+            effacerSelection();
+            objectifVisible = false;
+        }
+        actualiser();
     }
 
-    private void insererDepuis(String cote, int rang) {
+    private void rester() {
+        if (partie.passer()) {
+            effacerSelection();
+            objectifVisible = false;
+        }
+        actualiser();
     }
+
+    private void changerVisibiliteObjectif() {
+        if (partie.estTerminee()) {
+            return;
+        }
+        objectifVisible = !objectifVisible;
+        actualiser();
+    }
+
 
     private void rafraichirCases(boolean[][] accessible) {
         for (int l = 0; l < 7; l++) {
@@ -187,12 +240,14 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         zoneCommande.add(lblObjectif);
 
         btnObjectif.setText("Afficher mon Objectif");
+        btnObjectif.addActionListener(this::btnObjectifActionPerformed);
         zoneCommande.add(btnObjectif);
 
         lblDestination.setText("Aucune Destination");
         zoneCommande.add(lblDestination);
 
         btnValider.setText("Valider le déplacement");
+        btnValider.addActionListener(this::btnValiderActionPerformed);
         zoneCommande.add(btnValider);
 
         btnRester.setText("Rester sur place");
@@ -224,6 +279,14 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
     private void choixJoueursActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_choixJoueursActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_choixJoueursActionPerformed
+
+    private void btnValiderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnValiderActionPerformed
+            rester();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnValiderActionPerformed
+
+    private void btnObjectifActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObjectifActionPerformed
+            changerVisibiliteObjectif();  // TODO add your handling code here:
+    }//GEN-LAST:event_btnObjectifActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

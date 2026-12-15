@@ -92,6 +92,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Afficher mon Objectif"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnObjectifActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="lblDestination">
           <Properties>
@@ -102,6 +105,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Valider le d&#xe9;placement"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnValiderActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnRester">
           <Properties>
