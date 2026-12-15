@@ -29,15 +29,15 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
     private boolean objectifVisible = false;
     private boolean demonstration;
 
-       public FenetreLabyrinthe(boolean demonstration) {
+    public FenetreLabyrinthe(boolean demonstration) {
         this.demonstration = demonstration;
         initComponents();
         choixJoueurs.setSelectedItem("3");
         installerPlateau();
-        partie = demonstration ? Scenario.creerDemonstration() : new Partie(3, new Random());
-        actualiser();                         // <--- AJOUTEZ CETTE LIGNE À LA PLACE
+        nouvellePartie();
         pack();
     }
+
 
 
     private JButton creerBouton() {
@@ -153,6 +153,18 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         objectifVisible = !objectifVisible;
         actualiser();
     }
+    private void nouvellePartie() {
+        if (demonstration) {
+            partie = Scenario.creerDemonstration();
+        } else {
+            int nombre = Integer.parseInt((String) choixJoueurs.getSelectedItem());
+            partie = new Partie(nombre, new Random());
+        }
+        effacerSelection();
+        objectifVisible = false;
+        actualiser();
+    }
+
     private void actualiser() {
         joueur actif = partie.getJoueurActif();
         String phase = partie.getPhase();
@@ -343,6 +355,7 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         zoneCommande.add(choixJoueurs);
 
         btnNouvelle.setText("Nouvelle partie");
+        btnNouvelle.addActionListener(this::btnNouvelleActionPerformed);
         zoneCommande.add(btnNouvelle);
 
         getContentPane().add(zoneCommande, java.awt.BorderLayout.CENTER);
@@ -366,6 +379,11 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
     private void btnObjectifActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObjectifActionPerformed
             changerVisibiliteObjectif();  // TODO add your handling code here:
     }//GEN-LAST:event_btnObjectifActionPerformed
+
+    private void btnNouvelleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNouvelleActionPerformed
+            nouvellePartie();
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnNouvelleActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
