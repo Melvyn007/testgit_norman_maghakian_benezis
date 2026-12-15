@@ -29,16 +29,16 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
     private boolean objectifVisible = false;
     private boolean demonstration;
 
-    public FenetreLabyrinthe(boolean demonstration) {
+       public FenetreLabyrinthe(boolean demonstration) {
         this.demonstration = demonstration;
         initComponents();
         choixJoueurs.setSelectedItem("3");
         installerPlateau();
         partie = demonstration ? Scenario.creerDemonstration() : new Partie(3, new Random());
-        rafraichirCases(new boolean[7][7]);
-        rafraichirLibre();
+        actualiser();                         // <--- AJOUTEZ CETTE LIGNE À LA PLACE
         pack();
     }
+
 
     private JButton creerBouton() {
         JButton b = new JButton();
@@ -152,6 +152,85 @@ public class FenetreLabyrinthe extends javax.swing.JFrame {
         }
         objectifVisible = !objectifVisible;
         actualiser();
+    }
+    private void actualiser() {
+        joueur actif = partie.getJoueurActif();
+        String phase = partie.getPhase();
+        boolean deplacement = phase.equals("DEPLACEMENT");
+        boolean termine = partie.estTerminee();
+
+        // 1. cases : accessibles calculées une seule fois, seulement en DEPLACEMENT
+        boolean[][] accessible = new boolean[7][7];
+        if (deplacement) {
+            accessible = partie.getPlateau().casesAccessibles(actif.getLigne(), actif.getColonne());
+        }
+        rafraichirCases(accessible);
+        for (int l = 0; l < 7; l++) {
+            for (int c = 0; c < 7; c++) {
+                boutonsCases[l][c].setEnabled(deplacement && accessible[l][c]);
+            }
+        }
+
+        // 2. tuile libre
+        rafraichirLibre();
+
+        // 3. les 12 entrées
+        String[] cotes = {"N", "E", "S", "O"};
+        for (int n = 0; n < 4; n++) {
+            for (int k = 0; k < 3; k++) {
+                int rang = 2 * k + 1;
+                JButton b = boutonsInsertion[n][k];
+                b.setEnabled(partie.peutInserer(cotes[n], rang));
+                boolean interdite = phase.equals("INSERTION")
+                        && partie.getCoteInterdit().equals(cotes[n])
+                        && partie.getRangInterdit() == rang;
+                b.setToolTipText(interdite ? "Entrée interdite : retour immédiat"
+                        : "Insérer depuis " + cotes[n] + rang);
+            }
+        }
+
+        // 4. textes
+        lblTour.setText(termine ? "Victoire de " + partie.getGagnant().getNom()
+                : actif.getNom() + " - phase " + phase);
+        lblDestination.setText(ligneSelectionnee < 0 ? "Aucune destination"
+                : "Destination : (" + ligneSelectionnee + "," + colonneSelectionnee + ")");
+        String progression = "<html>";
+        for (int i = 0; i < partie.getNombreJoueurs(); i++) {
+            joueur j = partie.getJoueur(i);
+            progression += j.getNom() + " : " + (j.aTermineObjectifs() ? "retour au départ"
+                    : j.getNombreRestant() + " restant(s)") + "<br>";
+        }
+        lblProgression.setText(progression + "</html>");
+        lblMessage.setText("<html>" + partie.getDernierMessage()
+                + (demonstration ? "<br>(Démonstration : 2 joueurs, un objectif chacun)" : "")
+                + "</html>");
+
+        // 5. carte courante : masquée par défaut, jamais celle des autres
+        if (termine) {
+            lblObjectif.setIcon(null);
+            lblObjectif.setText("Partie terminée");
+        } else if (objectifVisible) {
+            ImageIcon carte = images.carte(actif.getObjectifCourant());
+            if (carte == null) {
+                lblObjectif.setIcon(null);
+                lblObjectif.setText("Retour au départ (" + actif.getLigneDepart() + ","
+                        + actif.getColonneDepart() + ")");
+            } else {
+                lblObjectif.setIcon(carte);
+                lblObjectif.setText(actif.getObjectifCourant());
+            }
+        } else {
+            lblObjectif.setIcon(null);
+            lblObjectif.setText("Objectif masqué");
+        }
+
+        // 6. boutons de commande, selon le tableau du sujet
+        btnTourner.setEnabled(phase.equals("INSERTION"));
+        btnValider.setEnabled(deplacement && ligneSelectionnee >= 0);
+        btnRester.setEnabled(deplacement);
+        btnObjectif.setEnabled(!termine);
+        btnObjectif.setText(objectifVisible ? "Masquer mon objectif" : "Afficher mon objectif");
+        btnNouvelle.setEnabled(true);
     }
 
 
