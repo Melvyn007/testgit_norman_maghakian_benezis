@@ -7,7 +7,7 @@ Implémentation complète du jeu de société **Labyrinthe** en Java (console et
   * NORMAN Melvyn — GitHub : `@Melvyn007`
   * MAGHAKIAN Mathieu — GitHub : `@BastienBenezis`
   * BENEZIS Bastien — GitHub : `@maghakianmathieu-arch`
-* **Environnement :** Apache NetBeans, projet Java with Ant, JDK [indiquer votre version, ex: 17 ou 21].
+* **Environnement :** Apache NetBeans, projet Java with Ant, JDK 26.
 
 ## Lancement du projet
 
@@ -35,9 +35,9 @@ Implémentation complète du jeu de société **Labyrinthe** en Java (console et
 
 ## Bilan du projet
 * **Répartition du travail :**
-  * *[Membre 1]* : Modélisation des tuiles (`Tuile`), rotations, intégration du catalogue et tests unitaires (`Verification`).
-  * *[Membre 2]* : Construction du plateau (`Plateau`), mécanisme de décalage, recherche de chemins accessibles (`casesAccessibles`), gestion des joueurs (`Joueur`) et transport.
-  * *[Membre 3]* : Arbitrage des règles (`Partie`), interface console (`MainConsole`) et interface graphique Swing (`FenetreLabyrinthe`, `MainGraphique`).
+  * *Melvyn* : Modélisation des tuiles (`Tuile`), rotations, intégration du catalogue et tests unitaires (`Verification`).
+  * *Mathieu* : Construction du plateau (`Plateau`), mécanisme de décalage, recherche de chemins accessibles (`casesAccessibles`), gestion des joueurs (`Joueur`) et transport.
+  * *Bastien* : Arbitrage des règles (`Partie`), interface console (`MainConsole`) et interface graphique Swing (`FenetreLabyrinthe`, `MainGraphique`).
 * **Choix de conception :**
   * Séparation stricte entre le modèle (`labyrinthe.modele`) et les vues (`labyrinthe.console` et `labyrinthe.ihm`) : aucune règle métier n'est codée dans les boutons ou la console, et toute action illégale renvoie `false` en conservant l'état intact.
   * Chargement exclusif des 74 images via des chemins de ressources relatifs (`/labyrinthe/ressources/...`) et `getResourceAsStream` pour garantir la portabilité sur n'importe quel poste.
